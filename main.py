@@ -3,6 +3,7 @@ from gensim.models import CoherenceModel
 from itertools import combinations
 import pandas as pd
 import re
+import nltk
 from nltk.tokenize import word_tokenize
 from nltk.corpus import stopwords
 from nltk.stem import WordNetLemmatizer
@@ -27,16 +28,16 @@ for x in data.columns:
     overview.loc[len(overview)] = new_row
 print(overview)
 
-#3.1 Initialize lemmatizer
+#3 Initialize lemmatizer
 lemmatizer = WordNetLemmatizer()
-#3.1 Define emtpy list pre-processed data
+#3 Define emtpy list pre-processed data
 pre_processed = []
-#3.2 Add custom stopwords and combine them with standard stopwords from NLTK
+#3 Add custom stopwords and combine them with standard stopwords from NLTK
 custom_stopwords = ["af", "airfrance", "air", "france"]
 # Further often mentioned words but not used as they decrease the c_v value:
 # "seat", "seats", "seating", "class", "economy", "great", "good", "flight", "service"
 all_stopwords = set(stopwords.words("english")) | set(custom_stopwords)
-#3.2 Preprocessing: lower case, remove special signs, tokenize and lemmatize without stopwords
+#3 Preprocessing: lower case, remove special signs, tokenize and lemmatize without stopwords
 for text in data["text"]:
     text = text.lower()
     text = re.sub(r"[^a-z\s]", "", text)
@@ -67,7 +68,7 @@ topic_overlap = pd.DataFrame(columns=["Method", "k topics", "1st topic", "2nd to
                                       "Overlapping words"])
 #6 Average amount of overlapping words between the different topics and c_v score from gensim
 quality_measure = pd.DataFrame(columns=["Method", "k topics", "Average overlap words", "coherence"])
-#6 Extract the dominant topic and count the values
+#6 Extract the dominant topic and count how often a topic is assigned
 dominant_topic = pd.DataFrame(columns=["Method", "k topics", "Dominant topic"])
 topic_occurence = pd.DataFrame(columns=["Method", "k topics", "occurence"])
 
